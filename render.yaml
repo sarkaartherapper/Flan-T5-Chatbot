@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: flan-t5-chatbot
+    env: python
+    plan: free
+    region: frankfurt  # ya apne nearest region
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: TRANSFORMERS_CACHE
+        value: /opt/render/.cache
